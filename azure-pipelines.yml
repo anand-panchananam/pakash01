@@ -1,0 +1,22 @@
+variables:
+  dockerRegistryServiceConnection: 'bfe46066-fd9a-49ec-a8f2-b2eff1c0ca4e'
+  containerRegistry: 'anandacrtraining'
+  repository: 'pra-image'
+  dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
+  buildContext: '$(Build.sourcesDirectory)'
+  tag: '$(Build.BuildId)'
+
+stages:
+  - stage: buildstage
+    displayName: dockerbuildstage
+    jobs:
+      - job: buildjob
+        displayName: dockerbildjob
+        steps:
+           - task: Docker@2
+             inputs:
+               containerRegistry: 'service-sv'
+               repository: 'pra-image'
+               command: 'buildAndPush'
+               Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
+               buildContext: '$(Build.sourcesDirectory)'
