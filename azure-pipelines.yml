@@ -20,3 +20,19 @@ stages:
                command: 'buildAndPush'
                Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
                buildContext: '$(Build.sourcesDirectory)'
+
+  - stage: deploystage
+    displayName: deploystage
+    jobs:
+      - job: deployjob
+        displayName: deployjob
+        steps:
+           - task: KubernetesManifest@1
+             inputs:
+               action: 'deploy'
+               connectionType: 'azureResourceManager'
+               azureResourceGroup: 'anand-rg'
+               kubernetesCluster: 'anandtraining-aks'
+               useClusterAdmin: true
+               namespace: 'anandns'
+               manifests: 'deploy.yaml'
